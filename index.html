@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Sports Day Registration</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: url("image/sports-bg.jpg") no-repeat center center fixed;
+      background-size: cover;
+      padding: 30px;
+    }
+    form {
+      background: rgba(255, 255, 255, 0.9);
+      padding: 20px;
+      border-radius: 12px;
+      max-width: 500px;
+      margin: auto;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+      font-size: 14px; 
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      font-size: 18px; 
+    }
+    label {
+      font-weight: bold;
+      display: block;
+      margin-top: 12px;
+      font-size: 13px;
+    }
+    input, select {
+      width: 100%;
+      padding: 6px;
+      margin-top: 4px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 13px;
+    }
+    .error {
+      color: red;
+      font-size: 12px;
+    }
+    .gender-box {
+      display: flex;
+      gap: 15px;
+      margin-top: 5px;
+      font-size: 13px;
+    }
+    button {
+      margin-top: 18px;
+      width: 100%;
+      padding: 8px;
+      background: #0073e6;
+      border: none;
+      color: white;
+      font-size: 14px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #005bb5;
+    }
+  </style>
+</head>
+<body>
+  <form id="sportsForm">
+    <h2>Sports Day Registration</h2>
+
+    <!-- Full Name -->
+    <label for="fullname">Full Name:</label>
+    <input type="text" id="fullname" name="fullname">
+    <div class="error" id="nameError"></div>
+
+    <!-- Email -->
+    <label for="email">Email ID:</label>
+    <input type="email" id="email" name="email">
+    <div class="error" id="emailError"></div>
+
+    <!-- Phone -->
+    <label for="phone">Phone Number:</label>
+    <input type="text" id="phone" name="phone" >
+    <div class="error" id="phoneError"></div>
+
+    <!-- Department -->
+    <label for="department">Department:</label>
+    <select id="department" name="department" >
+      <option value="">-- Select Department --</option>
+      <option value="CSE">Computer Science</option>
+      <option value="ECE">Electronics</option>
+      <option value="EEE">Electrical</option>
+      <option value="MECH">Mechanical</option>
+      <option value="CIVIL">Civil</option>
+      <option value="IT">Information Technology</option>
+    </select>
+    <div class="error" id="deptError"></div>
+
+    <!-- Event -->
+    <label for="event">Event:</label>
+    <select id="event" name="event" >
+      <option value="">-- Select Event --</option>
+      <option value="100m">100m Race</option>
+      <option value="200m">200m Race</option>
+      <option value="longjump">Long Jump</option>
+      <option value="highjump">High Jump</option>
+      <option value="football">Football</option>
+      <option value="basketball">Basketball</option>
+    </select>
+    <div class="error" id="eventError"></div>
+
+    <!-- DOB -->
+    <label for="dob">Date of Birth:</label>
+    <input type="text" id="dob" name="dob" placeholder="DD-MM-YYYY or YYYY-MM-DD" >
+    <div class="error" id="dobError"></div>
+
+    <!-- Password -->
+    <label for="password">Password:</label>
+    <input type="password" id="password" name="password" >
+    <div class="error" id="passError"></div>
+
+    <!-- Confirm Password -->
+    <label for="confirmPassword">Confirm Password:</label>
+    <input type="password" id="confirmPassword" name="confirmPassword" >
+    <div class="error" id="confirmError"></div>
+
+    <!-- Gender -->
+    <label>Gender:</label>
+    <div class="gender-box">
+      <label><input type="radio" name="gender" value="Male"> Male</label>
+      <label><input type="radio" name="gender" value="Female"> Female</label>
+      <label><input type="radio" name="gender" value="Other"> Other</label>
+    </div>
+    <div class="error" id="genderError"></div>
+
+    <!-- Terms -->
+    <label>
+      <input type="checkbox" id="terms"> I agree to Terms and Conditions
+    </label>
+    <div class="error" id="termsError"></div>
+
+    <!-- Submit -->
+    <button type="submit">Register</button>
+  </form>
+
+  <script>
+    document.getElementById("sportsForm").addEventListener("submit", function(e) {
+      let valid = true;
+
+      // Regex patterns
+      const namePattern = /^[A-Za-z ]{4,}$/;
+      const emailPattern = /^[a-zA-Z0-9._%+-]+@kpriet\.ac\.in$/;
+      const phonePattern = /^(\+91[-]?)?[6-9]\d{9}$/;
+      const dobPattern = /^(\d{2}-\d{2}-\d{4}|\d{4}-\d{2}-\d{2})$/;
+      const passPattern = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
+
+      // Full Name
+      const fullname = document.getElementById("fullname").value.trim();
+      if (!namePattern.test(fullname)) {
+        document.getElementById("nameError").innerText = "Name must be at least 4 letters and only alphabets/spaces.";
+        valid = false;
+      } else {
+        document.getElementById("nameError").innerText = "";
+      }
+
+      // Email
+      const email = document.getElementById("email").value.trim();
+      if (!emailPattern.test(email)) {
+        document.getElementById("emailError").innerText = "Only kpriet.ac.in email allowed.";
+        valid = false;
+      } else {
+        document.getElementById("emailError").innerText = "";
+      }
+
+      // Phone
+      const phone = document.getElementById("phone").value.trim();
+      if (!phonePattern.test(phone)) {
+        document.getElementById("phoneError").innerText = "Enter valid phone (9876543210 or +91-9876543210).";
+        valid = false;
+      } else {
+        document.getElementById("phoneError").innerText = "";
+      }
+
+      // Department
+      const dept = document.getElementById("department").value;
+      if (dept === "") {
+        document.getElementById("deptError").innerText = "Please select your department.";
+        valid = false;
+      } else {
+        document.getElementById("deptError").innerText = "";
+      }
+
+      // Event
+      const event = document.getElementById("event").value;
+      if (event === "") {
+        document.getElementById("eventError").innerText = "Please select an event.";
+        valid = false;
+      } else {
+        document.getElementById("eventError").innerText = "";
+      }
+
+      // DOB
+      const dob = document.getElementById("dob").value.trim();
+      if (!dobPattern.test(dob)) {
+        document.getElementById("dobError").innerText = "Date format should be DD-MM-YYYY or YYYY-MM-DD.";
+        valid = false;
+      } else {
+        let birthDate;
+        if (dob.includes("-") && dob.split("-")[0].length === 4) {
+          birthDate = new Date(dob); // YYYY-MM-DD
+        } else {
+          let parts = dob.split("-");
+          birthDate = new Date(parts[2], parts[1] - 1, parts[0]); // DD-MM-YYYY
+        }
+        const today = new Date();
+        let age = today.getFullYear() - birthDate.getFullYear();
+        const m = today.getMonth() - birthDate.getMonth();
+        if (m < 0 || (m === 0 && today.getDate() < birthDate.getDate())) {
+          age--;
+        }
+        if (age < 18) {
+          document.getElementById("dobError").innerText = "You must be at least 18 years old.";
+          valid = false;
+        } else {
+          document.getElementById("dobError").innerText = "";
+        }
+      }
+
+      // Password
+      const password = document.getElementById("password").value;
+      if (!passPattern.test(password)) {
+        document.getElementById("passError").innerText = "Password must contain 8+ chars, 1 uppercase, 1 lowercase, 1 digit & 1 special char.";
+        valid = false;
+      } else {
+        document.getElementById("passError").innerText = "";
+      }
+
+      // Confirm Password
+      const confirmPassword = document.getElementById("confirmPassword").value;
+      if (password !== confirmPassword) {
+        document.getElementById("confirmError").innerText = "Passwords do not match.";
+        valid = false;
+      } else {
+        document.getElementById("confirmError").innerText = "";
+      }
+
+      // Gender
+      const genderSelected = document.querySelector('input[name="gender"]:checked');
+      if (!genderSelected) {
+        document.getElementById("genderError").innerText = "Please select a gender.";
+        valid = false;
+      } else {
+        document.getElementById("genderError").innerText = "";
+      }
+
+      // Terms
+      const terms = document.getElementById("terms").checked;
+      if (!terms) {
+        document.getElementById("termsError").innerText = "You must accept terms.";
+        valid = false;
+      } else {
+        document.getElementById("termsError").innerText = "";
+      }
+
+      if (!valid) {
+        e.preventDefault();
+      } else {
+        alert("Form submitted successfully!");
+      }
+    });
+  </script>
+</body>
+</html>
